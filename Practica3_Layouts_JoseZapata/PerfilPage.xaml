@@ -1,0 +1,402 @@
+<?xml version="1.0" encoding="utf-8" ?>
+<ContentPage xmlns="http://schemas.microsoft.com/dotnet/2021/maui"
+             xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
+             x:Class="Practica3_Layouts_JoseZapata.PerfilPage"
+             Title="Mi Perfil"
+             BackgroundColor="#F8F9FA">
+
+    <ScrollView>
+        <Grid Padding="0" 
+              RowSpacing="0"
+              RowDefinitions="200,Auto,Auto,Auto,Auto">
+
+            <!-- FILA 0: HEADER CON GRADIENT Y FOTO DE PERFIL (Grid) -->
+            <Grid Grid.Row="0" 
+                  BackgroundColor="#0078D4"
+                  Padding="20,40,20,20">
+
+                <Grid.Background>
+                    <LinearGradientBrush StartPoint="0,0" EndPoint="1,1">
+                        <GradientStop Color="#0078D4" Offset="0.0" />
+                        <GradientStop Color="#1E88E5" Offset="0.5" />
+                        <GradientStop Color="#42A5F5" Offset="1.0" />
+                    </LinearGradientBrush>
+                </Grid.Background>
+
+                <StackLayout VerticalOptions="Center" Spacing="10">
+                    <!-- Avatar Circle -->
+                    <Frame WidthRequest="100"
+                           HeightRequest="100"
+                           CornerRadius="50"
+                           Padding="0"
+                           HorizontalOptions="Center"
+                           BackgroundColor="White"
+                           HasShadow="True">
+                        <Label Text="👨‍💻"
+                               FontSize="60"
+                               HorizontalOptions="Center"
+                               VerticalOptions="Center"/>
+                    </Frame>
+
+                    <Label Text="José Zapata"
+                           FontSize="26"
+                           FontAttributes="Bold"
+                           TextColor="White"
+                           HorizontalOptions="Center"/>
+
+                    <Label Text=".NET MAUI Developer"
+                           FontSize="16"
+                           TextColor="#E3F2FD"
+                           HorizontalOptions="Center"/>
+
+                    <!-- Badges -->
+                    <FlexLayout Direction="Row"
+                                JustifyContent="Center"
+                                Wrap="Wrap"
+                                Margin="0,10,0,0">
+                        <Frame BackgroundColor="#FFC107"
+                               Padding="8,4"
+                               CornerRadius="12"
+                               Margin="4"
+                               HasShadow="False">
+                            <Label Text="⭐ Expert"
+                                   TextColor="White"
+                                   FontSize="12"
+                                   FontAttributes="Bold"/>
+                        </Frame>
+                        <Frame BackgroundColor="#4CAF50"
+                               Padding="8,4"
+                               CornerRadius="12"
+                               Margin="4"
+                               HasShadow="False">
+                            <Label Text="🏆 Top Student"
+                                   TextColor="White"
+                                   FontSize="12"
+                                   FontAttributes="Bold"/>
+                        </Frame>
+                    </FlexLayout>
+                </StackLayout>
+            </Grid>
+
+            <!-- FILA 1: ESTADÍSTICAS CON GRID 3 COLUMNAS -->
+            <Grid Grid.Row="1"
+                  Padding="15,20,15,15"
+                  ColumnSpacing="10"
+                  ColumnDefinitions="*,*,*">
+
+                <!-- Proyectos Completados -->
+                <Frame Grid.Column="0"
+                       BackgroundColor="White"
+                       CornerRadius="15"
+                       Padding="15"
+                       HasShadow="True">
+                    <StackLayout Spacing="5">
+                        <Label Text="📁"
+                               FontSize="32"
+                               HorizontalOptions="Center"/>
+                        <Label Text="12"
+                               FontSize="24"
+                               FontAttributes="Bold"
+                               TextColor="#0078D4"
+                               HorizontalOptions="Center"/>
+                        <Label Text="Proyectos"
+                               FontSize="11"
+                               TextColor="Gray"
+                               HorizontalOptions="Center"/>
+                    </StackLayout>
+                </Frame>
+
+                <!-- Horas de Código -->
+                <Frame Grid.Column="1"
+                       BackgroundColor="White"
+                       CornerRadius="15"
+                       Padding="15"
+                       HasShadow="True">
+                    <StackLayout Spacing="5">
+                        <Label Text="⏱️"
+                               FontSize="32"
+                               HorizontalOptions="Center"/>
+                        <Label Text="487"
+                               FontSize="24"
+                               FontAttributes="Bold"
+                               TextColor="#16C60C"
+                               HorizontalOptions="Center"/>
+                        <Label Text="Horas"
+                               FontSize="11"
+                               TextColor="Gray"
+                               HorizontalOptions="Center"/>
+                    </StackLayout>
+                </Frame>
+
+                <!-- Calificación Promedio -->
+                <Frame Grid.Column="2"
+                       BackgroundColor="White"
+                       CornerRadius="15"
+                       Padding="15"
+                       HasShadow="True">
+                    <StackLayout Spacing="5">
+                        <Label Text="📊"
+                               FontSize="32"
+                               HorizontalOptions="Center"/>
+                        <Label Text="95.8"
+                               FontSize="24"
+                               FontAttributes="Bold"
+                               TextColor="#FF6B35"
+                               HorizontalOptions="Center"/>
+                        <Label Text="Promedio"
+                               FontSize="11"
+                               TextColor="Gray"
+                               HorizontalOptions="Center"/>
+                    </StackLayout>
+                </Frame>
+            </Grid>
+
+            <!-- FILA 2: HABILIDADES CON BARRAS DE PROGRESO (StackLayout) -->
+            <Frame Grid.Row="2"
+                   Margin="15,5,15,5"
+                   BackgroundColor="White"
+                   CornerRadius="15"
+                   Padding="20"
+                   HasShadow="True">
+                <StackLayout Spacing="15">
+                    <Label Text="💪 Mis Habilidades"
+                           FontSize="20"
+                           FontAttributes="Bold"
+                           TextColor="#333"/>
+
+                    <!-- C# -->
+                    <StackLayout Spacing="5">
+                        <Grid ColumnDefinitions="*,Auto">
+                            <Label Text="C#" 
+                                   FontAttributes="Bold"
+                                   TextColor="#555"/>
+                            <Label Grid.Column="1"
+                                   Text="90%"
+                                   TextColor="#0078D4"
+                                   FontAttributes="Bold"/>
+                        </Grid>
+                        <ProgressBar Progress="0.9"
+                                     x:Name="progressCS"
+                                     ProgressColor="#0078D4"
+                                     HeightRequest="8"/>
+                    </StackLayout>
+
+                    <!-- XAML -->
+                    <StackLayout Spacing="5">
+                        <Grid ColumnDefinitions="*,Auto">
+                            <Label Text="XAML" 
+                                   FontAttributes="Bold"
+                                   TextColor="#555"/>
+                            <Label Grid.Column="1"
+                                   Text="85%"
+                                   TextColor="#16C60C"
+                                   FontAttributes="Bold"/>
+                        </Grid>
+                        <ProgressBar Progress="0.85"
+                                     x:Name="progressXAML"
+                                     ProgressColor="#16C60C"
+                                     HeightRequest="8"/>
+                    </StackLayout>
+
+                    <!-- .NET MAUI -->
+                    <StackLayout Spacing="5">
+                        <Grid ColumnDefinitions="*,Auto">
+                            <Label Text=".NET MAUI" 
+                                   FontAttributes="Bold"
+                                   TextColor="#555"/>
+                            <Label Grid.Column="1"
+                                   Text="80%"
+                                   TextColor="#FF6B35"
+                                   FontAttributes="Bold"/>
+                        </Grid>
+                        <ProgressBar Progress="0.8"
+                                     x:Name="progressMAUI"
+                                     ProgressColor="#FF6B35"
+                                     HeightRequest="8"/>
+                    </StackLayout>
+
+                    <!-- Git/GitHub -->
+                    <StackLayout Spacing="5">
+                        <Grid ColumnDefinitions="*,Auto">
+                            <Label Text="Git/GitHub" 
+                                   FontAttributes="Bold"
+                                   TextColor="#555"/>
+                            <Label Grid.Column="1"
+                                   Text="75%"
+                                   TextColor="#9C27B0"
+                                   FontAttributes="Bold"/>
+                        </Grid>
+                        <ProgressBar Progress="0.75"
+                                     x:Name="progressGit"
+                                     ProgressColor="#9C27B0"
+                                     HeightRequest="8"/>
+                    </StackLayout>
+                </StackLayout>
+            </Frame>
+
+            <!-- FILA 3: LOGROS/ACHIEVEMENTS (FlexLayout) -->
+            <Frame Grid.Row="3"
+                   Margin="15,5,15,5"
+                   BackgroundColor="White"
+                   CornerRadius="15"
+                   Padding="20"
+                   HasShadow="True">
+                <StackLayout Spacing="15">
+                    <Label Text="🏅 Logros Desbloqueados"
+                           FontSize="20"
+                           FontAttributes="Bold"
+                           TextColor="#333"/>
+
+                    <FlexLayout Direction="Row"
+                                Wrap="Wrap"
+                                JustifyContent="SpaceBetween"
+                                AlignItems="Start">
+
+                        <!-- Logro 1 -->
+                        <Frame WidthRequest="100"
+                               BackgroundColor="#E3F2FD"
+                               CornerRadius="12"
+                               Padding="10"
+                               Margin="5"
+                               HasShadow="False">
+                            <StackLayout Spacing="5">
+                                <Label Text="🎯"
+                                       FontSize="36"
+                                       HorizontalOptions="Center"/>
+                                <Label Text="Primera App"
+                                       FontSize="11"
+                                       HorizontalOptions="Center"
+                                       TextColor="#0078D4"
+                                       FontAttributes="Bold"/>
+                            </StackLayout>
+                        </Frame>
+
+                        <!-- Logro 2 -->
+                        <Frame WidthRequest="100"
+                               BackgroundColor="#E8F5E9"
+                               CornerRadius="12"
+                               Padding="10"
+                               Margin="5"
+                               HasShadow="False">
+                            <StackLayout Spacing="5">
+                                <Label Text="🔥"
+                                       FontSize="36"
+                                       HorizontalOptions="Center"/>
+                                <Label Text="Racha 7 días"
+                                       FontSize="11"
+                                       HorizontalOptions="Center"
+                                       TextColor="#16C60C"
+                                       FontAttributes="Bold"/>
+                            </StackLayout>
+                        </Frame>
+
+                        <!-- Logro 3 -->
+                        <Frame WidthRequest="100"
+                               BackgroundColor="#FFF3E0"
+                               CornerRadius="12"
+                               Padding="10"
+                               Margin="5"
+                               HasShadow="False">
+                            <StackLayout Spacing="5">
+                                <Label Text="⚡"
+                                       FontSize="36"
+                                       HorizontalOptions="Center"/>
+                                <Label Text="Código Veloz"
+                                       FontSize="11"
+                                       HorizontalOptions="Center"
+                                       TextColor="#FF6B35"
+                                       FontAttributes="Bold"/>
+                            </StackLayout>
+                        </Frame>
+
+                        <!-- Logro 4 -->
+                        <Frame WidthRequest="100"
+                               BackgroundColor="#F3E5F5"
+                               CornerRadius="12"
+                               Padding="10"
+                               Margin="5"
+                               HasShadow="False">
+                            <StackLayout Spacing="5">
+                                <Label Text="🧠"
+                                       FontSize="36"
+                                       HorizontalOptions="Center"/>
+                                <Label Text="Bug Hunter"
+                                       FontSize="11"
+                                       HorizontalOptions="Center"
+                                       TextColor="#9C27B0"
+                                       FontAttributes="Bold"/>
+                            </StackLayout>
+                        </Frame>
+
+                        <!-- Logro 5 -->
+                        <Frame WidthRequest="100"
+                               BackgroundColor="#FCE4EC"
+                               CornerRadius="12"
+                               Padding="10"
+                               Margin="5"
+                               HasShadow="False">
+                            <StackLayout Spacing="5">
+                                <Label Text="👑"
+                                       FontSize="36"
+                                       HorizontalOptions="Center"/>
+                                <Label Text="Master XAML"
+                                       FontSize="11"
+                                       HorizontalOptions="Center"
+                                       TextColor="#E91E63"
+                                       FontAttributes="Bold"/>
+                            </StackLayout>
+                        </Frame>
+
+                        <!-- Logro 6 -->
+                        <Frame WidthRequest="100"
+                               BackgroundColor="#E0F7FA"
+                               CornerRadius="12"
+                               Padding="10"
+                               Margin="5"
+                               HasShadow="False">
+                            <StackLayout Spacing="5">
+                                <Label Text="🚀"
+                                       FontSize="36"
+                                       HorizontalOptions="Center"/>
+                                <Label Text="Deploy Pro"
+                                       FontSize="11"
+                                       HorizontalOptions="Center"
+                                       TextColor="#00BCD4"
+                                       FontAttributes="Bold"/>
+                            </StackLayout>
+                        </Frame>
+                    </FlexLayout>
+                </StackLayout>
+            </Frame>
+
+            <!-- FILA 4: BOTONES DE ACCIÓN (Grid 2 columnas) -->
+            <Grid Grid.Row="4"
+                  Padding="15,5,15,20"
+                  ColumnSpacing="10"
+                  ColumnDefinitions="*,*">
+
+                <Button Grid.Column="0"
+                        Text="📈 Ver Progreso"
+                        BackgroundColor="#0078D4"
+                        TextColor="White"
+                        FontSize="16"
+                        FontAttributes="Bold"
+                        HeightRequest="50"
+                        CornerRadius="12"
+                        Clicked="OnVerProgresoClicked"/>
+
+                <Button Grid.Column="1"
+                        Text="🎓 Mis Cursos"
+                        BackgroundColor="#16C60C"
+                        TextColor="White"
+                        FontSize="16"
+                        FontAttributes="Bold"
+                        HeightRequest="50"
+                        CornerRadius="12"
+                        Clicked="OnMisCursosClicked"/>
+            </Grid>
+
+        </Grid>
+    </ScrollView>
+
+</ContentPage>
